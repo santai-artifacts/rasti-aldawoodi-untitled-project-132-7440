@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova — AI Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">✦</div>
+        <div class="brand-text">
+          <h1>Nova</h1>
+          <span class="status"><span class="dot"></span> online</span>
+        </div>
+      </div>
+      <button id="clearBtn" class="ghost-btn" title="Start a new chat">New chat</button>
+    </header>
+
+    <main id="messages" class="messages" aria-live="polite">
+      <div class="welcome" id="welcome">
+        <div class="welcome-mark">✦</div>
+        <h2>Hey, I'm Nova.</h2>
+        <p>Ask me anything — ideas, code, explanations, or a bit of everything.</p>
+        <div class="suggestions">
+          <button class="chip" data-prompt="Explain quantum entanglement like I'm 12.">Explain quantum entanglement</button>
+          <button class="chip" data-prompt="Give me 5 dinner ideas using chicken and rice.">Dinner ideas 🍜</button>
+          <button class="chip" data-prompt="Write a haiku about debugging code.">Haiku about debugging</button>
+          <button class="chip" data-prompt="Plan a focused 25-minute study session for me.">Plan a study session</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="composer">
+      <form id="chatForm" class="composer-inner">
+        <textarea id="input" rows="1" placeholder="Message Nova…" autocomplete="off"></textarea>
+        <button id="sendBtn" type="submit" aria-label="Send message">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </form>
+      <p class="disclaimer">Nova can make mistakes. Powered by Claude.</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
