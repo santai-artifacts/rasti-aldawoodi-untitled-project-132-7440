@@ -228,5 +228,109 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, .msg, .welcome { animation: none !important; scroll-behavior: auto; }
+  *, .msg, .welcome, .modal { animation: none !important; scroll-behavior: auto; }
+}
+
+/* ============ Group chat ============ */
+
+/* Bubble column (label + bubble) */
+.bubble-col { display: flex; flex-direction: column; gap: 4px; max-width: 78%; min-width: 0; }
+.msg.user .bubble-col { align-items: flex-end; }
+.bubble-col .bubble { max-width: 100%; }
+
+.author-label {
+  font-size: 12px; font-weight: 600; padding-left: 4px;
+  letter-spacing: 0.01em;
+}
+.author-label.bot-label {
+  color: var(--accent);
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.author-label.bot-label::after {
+  content: "AI";
+  font-size: 9px; font-weight: 700; letter-spacing: 0.04em;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--on-accent);
+  padding: 1px 5px; border-radius: 5px;
+}
+
+/* Other people's messages: elevated bubble, colored avatar (set inline) */
+.msg.other .bubble {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-top-left-radius: 6px;
+}
+.msg.other .avatar { color: #0b0d12; font-size: 12px; }
+
+/* "Me" pill in the top bar */
+.me { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text); }
+.me-avatar {
+  width: 28px; height: 28px; border-radius: 8px;
+  display: grid; place-items: center; font-size: 11px; font-weight: 700;
+  color: #0b0d12;
+}
+
+/* Empty state */
+.empty { text-align: center; margin: auto 0; color: var(--text-dim); padding: 30px; animation: rise 0.5s ease; }
+.empty-mark { font-size: 40px; margin-bottom: 12px; opacity: 0.9; }
+.empty p { font-size: 15px; }
+
+/* Typing bar (above composer) */
+.typing-bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 24px; color: var(--text-dim); font-size: 13px; font-weight: 500;
+  animation: rise 0.25s ease;
+}
+.typing-bar .typing { padding: 0; }
+
+/* Join modal */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 50;
+  display: grid; place-items: center; padding: 20px;
+  background: rgba(6, 8, 12, 0.72);
+  backdrop-filter: blur(10px);
+  transition: opacity 0.25s ease;
+}
+.modal {
+  width: 100%; max-width: 380px; text-align: center;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 34px 28px 30px;
+  box-shadow: var(--shadow);
+  animation: rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.modal h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+.modal p { color: var(--text-dim); font-size: 14px; line-height: 1.5; margin-bottom: 22px; }
+.modal b { color: var(--accent); }
+.join-form { display: flex; flex-direction: column; gap: 12px; }
+.join-form input {
+  border: 1px solid var(--border); background: var(--bg);
+  color: var(--text); font-family: inherit; font-size: 15px;
+  padding: 13px 16px; border-radius: 12px; outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.join-form input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(245,197,24,0.15); }
+.join-form input::placeholder { color: var(--text-dim); }
+.join-form button {
+  border: none; cursor: pointer;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--on-accent); font-family: inherit; font-size: 15px; font-weight: 600;
+  padding: 13px 16px; border-radius: 12px;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.join-form button:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+/* Error toast */
+.toast {
+  position: fixed; left: 50%; bottom: 90px; transform: translate(-50%, 12px);
+  background: #3a1d22; color: #ffb4c0; border: 1px solid #5b2530;
+  padding: 10px 18px; border-radius: 12px; font-size: 13.5px; font-weight: 500;
+  box-shadow: var(--shadow); opacity: 0; z-index: 60;
+  transition: opacity 0.3s ease, transform 0.3s ease; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 600px) {
+  .bubble-col { max-width: 84%; }
 }
